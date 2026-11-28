@@ -1,0 +1,22 @@
+# Snappt
+
+> Snappt (스냅피티) is an Android app that turns photos of presentation slides taken at talks and lectures into editable PowerPoint (.pptx) files. It finds the slide in the photo, corrects the perspective, reads the text on the device and exports real text boxes. The release app declares no internet permission: capture, recognition, export and AI notes all run on the phone.
+
+## Key facts
+- Platform: Android (Google Play). iPhone version planned later via App Store pre-order.
+- Languages recognized: Korean, English, Japanese, Chinese. Cyrillic and other scripts are not supported yet.
+- Privacy: no account, no server, no analytics or ads SDK; photos and recognized text are stored in AES-256-GCM encrypted app storage until the user shares them.
+- AI notes: on supported Galaxy and Pixel phones, on-device Gemini Nano writes key points, a summary and review questions.
+- Accuracy (in-house bench, 2026-11-28, 92 photos): text read correctly on test slides 78%; slide edges found exactly (IoU ≥ 0.9) 46%; on real talk photos 37% of lines become editable text. A large cloud vision model reads better; Snappt trades some accuracy for keeping photos on the phone.
+
+## Pricing (KRW, Google Play billing)
+- Free: 20 shots per session, straightening, PDF export, no time limit.
+- Premium monthly ₩4,900; yearly ₩29,000 (about ₩2,420/month, recommended); lifetime ₩39,000 one-time. Same features on every plan; all plans get future updates.
+- Premium adds unlimited capture, editable PowerPoint export, auto capture, duplicate cleanup and AI notes.
+
+## Links
+- [Snappt (Korean)](https://snap-pt.com/)
+- [Snappt (English)](https://snap-pt.com/en/)
+- [Privacy policy](https://snap-pt.com/privacy.html)
+- [Google Play](https://play.google.com/store/apps/details?id=com.snappt.app)
+- Contact: seonwooyi@gmail.com
