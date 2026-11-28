@@ -11,7 +11,7 @@
 
 ## Pricing (KRW, Google Play billing)
 - Free: 20 shots per session, straightening, PDF export, no time limit.
-- Premium monthly ₩4,900; yearly ₩29,000 (about ₩2,420/month, recommended); lifetime ₩39,000 one-time. Same features on every plan; all plans get future updates.
+- Premium monthly ₩4,900; yearly ₩29,000 (about ₩2,420/month, recommended); lifetime ₩58,800 one-time (the price of a year of monthly). Same features on every plan; all plans get future updates.
 - Premium adds unlimited capture, editable PowerPoint export, auto capture, duplicate cleanup and AI notes.
 
 ## Links
