@@ -10,9 +10,11 @@
 - Accuracy (in-house bench, 2026-11-28, 92 photos): text read correctly on test slides 78%; slide edges found exactly (IoU ≥ 0.9) 46%; on real talk photos 37% of lines become editable text. A large cloud vision model reads better; Snappt trades some accuracy for keeping photos on the phone.
 
 ## Pricing (KRW, Google Play billing)
-- Free: 20 shots per session, straightening, PDF export, no time limit.
-- Premium monthly ₩4,900; yearly ₩29,000 (about ₩2,420/month, recommended); lifetime ₩58,800 one-time (the price of a year of monthly). Same features on every plan; all plans get future updates.
-- Premium adds unlimited capture, editable PowerPoint export, auto capture, duplicate cleanup and AI notes.
+- Free: 20 shots per session, straightening, PDF export, editable PowerPoint for the first 3 slides of each export, backup and restore, no time limit.
+- Premium monthly ₩4,900; yearly ₩29,000 (about ₩2,420/month, recommended, first 7 days free); lifetime ₩58,800 one-time (the price of a year of monthly). Same features on every plan; all plans get future updates.
+- Refunds: full refund within 30 days of purchase, no questions asked (Google Play in the first 48 hours, then by email).
+- Backup: since there is no server, the app exports every session to one ZIP file the user keeps (unencrypted) and restores it on a new phone.
+- Premium adds unlimited capture, every slide as editable PowerPoint, auto capture, duplicate cleanup and AI notes.
 
 ## Links
 - [Snappt (Korean)](https://snap-pt.com/)
