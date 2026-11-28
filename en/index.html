@@ -75,12 +75,30 @@ h1{font-size:clamp(40px,5.8vw,76px);line-height:1.12;letter-spacing:-.045em;font
 .phone .scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#fff}
 .phone .scr img{width:100%;height:100%;object-fit:cover;object-position:top}
 .phone .isl{position:absolute;top:18px;left:50%;width:74px;height:20px;margin-left:-37px;border-radius:20px;background:#0b0a09;z-index:2}
-.ph-a{left:50%;top:10px;margin-left:-40px;z-index:3}
-.ph-b{left:50%;top:70px;margin-left:-250px;transform:rotate(-6deg) scale(.9);z-index:2}
+.stage-hero{--dx:-210px;--dy:60px}
+.stage-hero .phone{left:50%;top:10px;margin-left:-40px;will-change:transform}
+.stage-hero .phone.front{transform:none;z-index:3}
+.stage-hero .phone.back{transform:translate(var(--dx),var(--dy)) rotate(-6deg) scale(.9);z-index:2}
+/* The two phones trade places: a quick sideways swoosh, then settle. */
+.stage-hero .phone.to-front{animation:toFront .9s cubic-bezier(.7,0,.2,1) both}
+.stage-hero .phone.to-back{animation:toBack .9s cubic-bezier(.7,0,.2,1) both}
+@keyframes toFront{
+  0%{transform:translate(var(--dx),var(--dy)) rotate(-6deg) scale(.9);z-index:2}
+  48%{transform:translate(calc(var(--dx) * .3),-28px) rotate(-1deg) scale(.97);z-index:2}
+  52%{z-index:3}
+  100%{transform:none;z-index:3}}
+@keyframes toBack{
+  0%{transform:none;z-index:3}
+  48%{transform:translate(64px,34px) rotate(5deg) scale(.93);z-index:3}
+  52%{z-index:2}
+  100%{transform:translate(var(--dx),var(--dy)) rotate(-6deg) scale(.9);z-index:2}}
 .tag{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:10px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);font-size:14px;font-weight:600;white-space:nowrap}
 .tag i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 14px/1 var(--font);color:var(--gold-d);border:1px solid var(--gold)}
 .tag small{display:block;font-weight:500;color:var(--muted);font-size:12px}
 .t1{right:-6px;top:120px}.t2{left:0;bottom:120px}.t3{right:20px;bottom:40px}
+.tag{animation:bob 6s ease-in-out infinite}
+.t1{animation-duration:6.4s}.t2{animation-duration:7.2s;animation-delay:-2.4s}.t3{animation-duration:5.6s;animation-delay:-1.1s}
+@keyframes bob{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(2px,-9px) rotate(-.6deg)}65%{transform:translate(-2px,-4px) rotate(.5deg)}}
 
 section{position:relative;padding:120px 0}
 .eyebrow{display:inline-flex;align-items:center;gap:12px;font:500 13px var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d);margin-bottom:18px}
@@ -151,9 +169,11 @@ h2{font-size:clamp(30px,4vw,50px);line-height:1.18;letter-spacing:-.04em;font-we
 .bx .badge{position:absolute;top:28px;right:26px;font:500 11.5px var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .bx .badge.p{color:var(--gold-d)}
 
-.gal{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 24px 50px;margin:0 -24px;scrollbar-width:none}
-.gal::-webkit-scrollbar{display:none}
-.gal figure{margin:0;flex:0 0 auto;scroll-snap-align:center;text-align:center}
+.gal{overflow:hidden;padding:20px 0 50px;margin:0 calc(50% - 50vw);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.gal .track{display:flex;gap:26px;width:max-content;padding-right:26px;animation:marquee 60s linear infinite}
+.gal:hover .track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.gal figure{margin:0;flex:0 0 auto;text-align:center}
 .gal .phone{position:relative;width:236px;border-radius:40px;padding:8px}
 .gal .phone .scr{border-radius:33px}
 .gal figcaption{margin-top:18px;font-weight:600;font-size:15px}
@@ -172,7 +192,7 @@ h2{font-size:clamp(30px,4vw,50px);line-height:1.18;letter-spacing:-.04em;font-we
 .cmp h3{font-size:20px;margin:0;letter-spacing:-.02em}
 .bar{display:grid;grid-template-columns:86px 1fr 46px;align-items:center;gap:12px;font-size:14px}
 .bar .tr{height:6px;background:var(--oat);overflow:hidden}
-.bar .tr span{display:block;height:100%;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar .tr span{display:block;height:100%;width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
 .in .bar .tr span{width:var(--w)}
 .bar .us span{background:var(--gold)}.bar .cl span{background:#B9AE9C}
 .bar b{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
@@ -211,7 +231,44 @@ h2{font-size:clamp(30px,4vw,50px);line-height:1.18;letter-spacing:-.04em;font-we
 .pc.sel{border-color:var(--ink);box-shadow:var(--shadow);transform:translateY(-4px)}
 .pc.yr{border-color:var(--gold)}
 .pc.yr.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 0 6px var(--paper),0 0 0 7px var(--gold),0 30px 60px -30px rgba(138,108,58,.55)}
-.pc .rib{position:absolute;top:-12px;left:30px;font:600 11.5px var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--paper);background:var(--gold-d);padding:5px 12px;border-radius:3px}
+.pc .rib{position:absolute;top:-12px;left:30px;font:600 11.5px var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--paper);background:var(--gold-d);padding:5px 12px;border-radius:3px;overflow:hidden;z-index:3}
+
+/* Collector-card finish. Light only, in the palette's metals: a sheen that
+   sweeps across now and then and follows the pointer, plus a slight tilt.
+   Monthly gets a soft pearl sheen, yearly warm gold, lifetime the full foil. */
+.price{perspective:1200px}
+.pc{transform-style:preserve-3d;--rx:0deg;--ry:0deg;--mx:50%;--my:30%;isolation:isolate;overflow:visible}
+.pc.tilt{transform:rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px)}
+.pc .foil{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:1}
+.pc .foil::before{content:"";position:absolute;inset:-60% -20%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.75) 49%,rgba(255,255,255,0) 58%);transform:translateX(-70%);animation:sheen 7s ease-in-out infinite;mix-blend-mode:soft-light}
+.pc .foil::after{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.55),transparent 45%);opacity:0;transition:opacity .4s;mix-blend-mode:soft-light}
+.pc.tilt .foil::after{opacity:1}
+.pc > *:not(.foil):not(.rib):not(.spark){position:relative;z-index:2}
+@keyframes sheen{0%,62%{transform:translateX(-70%)}82%,100%{transform:translateX(70%)}}
+.pc.yr .foil::before{background:linear-gradient(105deg,transparent 38%,rgba(216,190,134,.0) 42%,rgba(216,190,134,.85) 49%,rgba(255,246,224,.9) 51%,rgba(216,190,134,0) 58%);animation-duration:5.5s;animation-delay:-1.5s;mix-blend-mode:normal;opacity:.55}
+/* the recommended badge catches the light on its own */
+.pc .rib::after{content:"";position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,250,236,.95),transparent);transform:skewX(-18deg);animation:glint 3.2s ease-in-out infinite}
+@keyframes glint{0%,55%{left:-60%}85%,100%{left:130%}}
+
+/* Lifetime: the top card. Espresso stock, champagne type, a gold foil rim
+   that slowly turns, a moving foil sheen and a few glints. */
+.pc.lt{background:var(--ink);border-color:#3A322A;color:var(--paper)}
+.pc.lt h3{color:#D8BE86}
+.pc.lt .per,.pc.lt .amt small{color:#BFB3A2}
+.pc.lt ul{border-top-color:#4A4138}
+.pc.lt li::before{border-color:#D8BE86}
+.pc.lt .btn-line{color:var(--paper);border-color:#D8BE86}
+.pc.lt .btn-line:hover{background:#D8BE86;color:var(--ink)}
+.pc.lt::before{content:"";position:absolute;inset:-2px;border-radius:calc(var(--r) + 2px);padding:2px;background:conic-gradient(from var(--ang),#8A6C3A,#F3DFA8,#A8884F,#5E4A27,#E9D39A,#8A6C3A);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rim 6s linear infinite;z-index:0}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes rim{to{--ang:360deg}}
+.pc.lt .foil::before{background:linear-gradient(110deg,transparent 35%,rgba(243,223,168,.0) 40%,rgba(243,223,168,.55) 47%,rgba(255,255,255,.7) 50%,rgba(216,190,134,.45) 53%,transparent 62%);mix-blend-mode:screen;animation-duration:4.8s}
+.pc.lt .foil::after{background:radial-gradient(380px circle at var(--mx) var(--my),rgba(243,223,168,.35),transparent 50%);mix-blend-mode:screen}
+.pc.lt .spark{position:absolute;width:7px;height:7px;z-index:2;pointer-events:none;background:#F3DFA8;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:twinkle 3.6s ease-in-out infinite}
+.pc.lt .s1{top:22px;right:26px}.pc.lt .s2{top:44%;right:16px;width:5px;height:5px;animation-delay:-1.2s}.pc.lt .s3{bottom:86px;left:18px;width:6px;height:6px;animation-delay:-2.3s}
+@keyframes twinkle{0%,70%,100%{opacity:0;transform:scale(.4) rotate(0)}80%{opacity:1;transform:scale(1) rotate(45deg)}}
+.pc.lt{box-shadow:0 0 28px -8px rgba(216,190,134,.55)}
+.pc.lt.sel{border-color:#3A322A;box-shadow:0 0 34px -6px rgba(216,190,134,.6),0 30px 60px -28px rgba(35,30,25,.65)}
 .free{margin-top:18px;padding:22px 28px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 .free b{font-size:17px}.free span{color:var(--muted);font-size:15px}
 .fine{font-size:13px;color:var(--muted);margin-top:14px}
@@ -261,12 +318,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   .bento{grid-template-columns:1fr}.bx:nth-child(even){border-left:0}.bx:nth-child(2){border-top:1px solid var(--line)}
   .stage-hero{height:520px}
   .phone{width:230px}
-  .ph-a{margin-left:-60px}.ph-b{margin-left:-180px}
+  .stage-hero{--dx:-120px;--dy:54px}
+  .stage-hero .phone{margin-left:-60px}
   .t1{right:0;top:60px}.t2{left:0;bottom:70px}.t3{display:none}
   .stats .stat{padding:18px 16px}.stat .v{font-size:44px}
   section{padding:84px 0}
   .final{padding:64px 22px;margin:0 16px}
-  .gal{margin:0 -16px;padding:20px 16px 40px}
+  .gal{padding:20px 0 40px}
+  .gal .track{animation-duration:45s}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -304,8 +363,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <div class="trust"><span data-en="No internet permission">No internet permission</span><span data-en="No account">No account</span><span data-en="Zero data collected">Zero data collected</span></div>
     </div>
     <div class="stage-hero" aria-label="App screens">
-      <div class="phone ph-b"><div class="isl"></div><div class="scr"><img src="../assets/shots/export.jpg" alt="Export screen" data-en-alt="Export screen"></div></div>
-      <div class="phone ph-a"><div class="isl"></div><div class="scr"><img src="../assets/shots/review.jpg" alt="Review screen" data-en-alt="Review screen"></div></div>
+      <div class="phone back"><div class="isl"></div><div class="scr"><img src="../assets/shots/export.jpg" alt="Export screen" data-en-alt="Export screen"></div></div>
+      <div class="phone front"><div class="isl"></div><div class="scr"><img src="../assets/shots/review.jpg" alt="Review screen" data-en-alt="Review screen"></div></div>
       <div class="tag t1"><i>✓</i><div><span data-en="Straightened">Straightened</span><small data-en="Edges found, flattened">Edges found, flattened</small></div></div>
       <div class="tag t2"><i>T</i><div><span data-en="Editable text">Editable text</span><small data-en="Real .pptx text boxes">Real .pptx text boxes</small></div></div>
       <div class="tag t3"><i>0</i><div><span data-en="Bytes uploaded">Bytes uploaded</span><small data-en="Works offline">Works offline</small></div></div>
@@ -346,9 +405,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <div class="head rv">
       <span class="eyebrow">The app</span>
       <h2 data-en="This is the real app.">This is the real app.</h2>
-      <p class="sub" data-en="Captured from the Android build. Swipe to look around.">Captured from the Android build. Swipe to look around.</p>
+      <p class="sub" data-en="Captured from the Android build. Hover to pause.">Captured from the Android build. Hover to pause.</p>
     </div>
-    <div class="gal">
+    <div class="gal"><div class="track">
       <figure><div class="phone"><div class="isl"></div><div class="scr"><img src="../assets/shots/onboarding.jpg" alt="Onboarding" data-en-alt="Onboarding" loading="lazy"></div></div><figcaption data-en="Start<small>No sign-up</small>">Start<small>No sign-up</small></figcaption></figure>
       <figure><div class="phone"><div class="isl"></div><div class="scr"><img src="../assets/shots/home.jpg" alt="Home with sessions" data-en-alt="Home with sessions" loading="lazy"></div></div><figcaption data-en="Home<small>Sessions per talk</small>">Home<small>Sessions per talk</small></figcaption></figure>
       <figure><div class="phone"><div class="isl"></div><div class="scr"><img src="../assets/shots/review.jpg" alt="Review screen" data-en-alt="Review screen" loading="lazy"></div></div><figcaption data-en="Review<small>Reorder, delete</small>">Review<small>Reorder, delete</small></figcaption></figure>
@@ -356,7 +415,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <figure><div class="phone"><div class="isl"></div><div class="scr"><img src="../assets/shots/export.jpg" alt="Export screen" data-en-alt="Export screen" loading="lazy"></div></div><figcaption data-en="Export<small>PDF or editable PPT</small>">Export<small>PDF or editable PPT</small></figcaption></figure>
       <figure><div class="phone"><div class="isl"></div><div class="scr"><img src="../assets/shots/premium.jpg" alt="Premium plans" data-en-alt="Premium plans" loading="lazy"></div></div><figcaption data-en="Premium<small>Three plans, same features</small>">Premium<small>Three plans, same features</small></figcaption></figure>
       <figure><div class="phone"><div class="isl"></div><div class="scr"><img src="../assets/shots/policy.jpg" alt="Privacy and etiquette" data-en-alt="Privacy and etiquette" loading="lazy"></div></div><figcaption data-en="Privacy<small>Delete everything, anytime</small>">Privacy<small>Delete everything, anytime</small></figcaption></figure>
-    </div>
+    </div></div>
   </div>
 </section>
 
@@ -433,7 +492,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <div class="head center rv">
       <span class="eyebrow">Pricing</span>
       <h2 data-en="Start free.<br>Pick a plan that fits.">Start free.<br>Pick a plan that fits.</h2>
-      <p class="sub" style="margin:0 auto" data-en="Same features on every plan. Not for you? Full refund within 30 days, no questions asked.">Same features on every plan. Not for you? Full refund within 30 days, no questions asked.</p>
+      <p class="sub" style="margin:0 auto" data-en="Same features on every plan.<br>Not for you? Full refund within 30 days, no questions asked.">Same features on every plan.<br>Not for you? Full refund within 30 days, no questions asked.</p>
     </div>
     <div class="price" id="plans">
       <div class="card pc rv"><h3 data-en="Monthly">Monthly</h3><div class="amt">₩4,900<small data-en=" / mo"> / mo</small></div><div class="per" data-en="Renews monthly · cancel anytime">Renews monthly · cancel anytime</div>
@@ -442,7 +501,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <div class="card pc yr rv"><span class="rib" data-en="Recommended · 7 days free">Recommended · 7 days free</span><h3 data-en="Yearly">Yearly</h3><div class="amt">₩29,000<small data-en=" / yr"> / yr</small></div><div class="per" data-en="About ₩2,420 a month · 51% less than monthly">About ₩2,420 a month · 51% less than monthly</div>
         <ul><li data-en="First 7 days free · cancel before and pay nothing">First 7 days free · cancel before and pay nothing</li><li data-en="Everything in monthly">Everything in monthly</li><li data-en="Half the monthly price">Half the monthly price</li><li data-en="Renews yearly · cancel anytime">Renews yearly · cancel anytime</li></ul>
         <a class="btn btn-dark" href="https://play.google.com/store/apps/details?id=com.snappt.app" data-en="Start 7-day free trial">Start 7-day free trial</a></div>
-      <div class="card pc rv"><h3 data-en="Lifetime">Lifetime</h3><div class="amt">₩58,800</div><div class="per" data-en="Pay once · no renewal">Pay once · no renewal</div>
+      <div class="card pc lt rv"><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><h3 data-en="Lifetime">Lifetime</h3><div class="amt">₩58,800</div><div class="per" data-en="Pay once · no renewal">Pay once · no renewal</div>
         <ul><li data-en="Every Premium feature, for good">Every Premium feature, for good</li><li data-en="All future updates included">All future updates included</li><li data-en="The price of a year of monthly">The price of a year of monthly</li></ul>
         <a class="btn btn-line" href="https://play.google.com/store/apps/details?id=com.snappt.app" data-en="Get lifetime">Get lifetime</a></div>
     </div>
@@ -509,6 +568,64 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     function typ(){ if(j<t.length){j++;setT(t.slice(0,j),true);setTimeout(typ,90);} else setTimeout(function(){setT(from,false);setTimeout(loop4,600);},2400); }
   }
   loop1();loop2();loop3();loop4();
+})();
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Hero: the two phones swap places every few seconds while visible.
+  var stage=document.querySelector('.stage-hero');
+  if(stage && !reduce){
+    var phones=[].slice.call(stage.querySelectorAll('.phone')), vis=true;
+    new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(stage);
+    setInterval(function(){
+      if(!vis||document.hidden) return;
+      phones.forEach(function(p){
+        var goFront=p.classList.contains('back');
+        p.classList.remove('front','back','to-front','to-back');
+        void p.offsetWidth;
+        p.classList.add(goFront?'front':'back', goFront?'to-front':'to-back');
+      });
+    },3800);
+  }
+  // Gallery: the strip loops, so it is doubled; the copy is hidden from
+  // screen readers.
+  var track=document.querySelector('.gal .track');
+  if(track && !reduce){
+    [].slice.call(track.children).forEach(function(f){var c=f.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('img').forEach(function(i){i.alt='';});track.appendChild(c);});
+  } else if(track){ track.parentNode.style.overflowX='auto'; }
+  // Numbers count up from zero when they come into view, with the bars.
+  if(!reduce){
+    var nums=[].slice.call(document.querySelectorAll('.stat .v, .bar b')).map(function(el){
+      var node=el.firstChild; if(!node||node.nodeType!==3) return null;
+      var m=node.nodeValue.match(/^(\D*)(\d+(?:\.\d+)?)(.*)$/); if(!m) return null;
+      var item={el:el,node:node,pre:m[1],end:parseFloat(m[2]),dec:(m[2].split('.')[1]||'').length,post:m[3]};
+      node.nodeValue=item.pre+(0).toFixed(item.dec)+item.post;
+      return item;
+    }).filter(Boolean);
+    var run=function(item){
+      var t0=null, dur=1600;
+      (function step(ts){ if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-p,3);
+        item.node.nodeValue=item.pre+(item.end*e).toFixed(item.dec)+item.post;
+        if(p<1) requestAnimationFrame(step); })(performance.now());
+    };
+    var co=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ var it=nums.filter(function(n){return n.el===e.target})[0]; if(it) run(it); co.unobserve(e.target);} })},{threshold:.5});
+    nums.forEach(function(it){ co.observe(it.el); });
+  }
+})();
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Card finish: a foil layer on every plan card; tilt and light follow the
+  // pointer on devices that hover.
+  [].slice.call(document.querySelectorAll('#plans .pc')).forEach(function(c){
+    var f=document.createElement('span'); f.className='foil'; f.setAttribute('aria-hidden','true'); c.insertBefore(f,c.firstChild);
+    if(reduce || !matchMedia('(hover: hover)').matches) return;
+    c.addEventListener('pointermove',function(e){
+      var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+      c.style.setProperty('--mx',(x*100)+'%'); c.style.setProperty('--my',(y*100)+'%');
+      c.style.setProperty('--ry',((x-.5)*10)+'deg'); c.style.setProperty('--rx',((.5-y)*8)+'deg');
+      c.classList.add('tilt');
+    });
+    c.addEventListener('pointerleave',function(){c.classList.remove('tilt');c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg');});
+  });
 })();
 (function(){
   var cards=[].slice.call(document.querySelectorAll('#plans .pc')), yr=1, k=0, t, hold=false;
