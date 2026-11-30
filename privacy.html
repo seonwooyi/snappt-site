@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>스냅피티 (Snappt) — 개인정보 처리방침</title>
-<meta name="description" content="Snappt 개인정보 처리방침. Snappt는 개인정보를 수집하지 않습니다 — 무서버, 무계정, 온디바이스 암호화.">
+<meta name="description" content="Snappt 개인정보 처리방침. 계정도 서버도 없이, 촬영한 슬라이드는 이 기기 안에서만 암호화해 보관합니다.">
+<link rel="stylesheet" href="assets/fonts/pretendard.css">
 <style>
 :root{
   --primary:#231E19;--ink:#231E19;--body:#4A4138;--muted:#7D7264;--muted-soft:#958A7B;
@@ -14,19 +15,16 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--canvas);color:var(--ink);
-  font:400 16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Hiragino Kaku Gothic ProN","Microsoft YaHei",Roboto,sans-serif;
+  font:400 16px/1.7 "Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR","Hiragino Kaku Gothic ProN","Microsoft YaHei",Roboto,sans-serif;
   -webkit-font-smoothing:antialiased}
 h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:0}
 a{color:inherit}
 .wrap{max-width:760px;margin:0 auto;padding:0 24px}
-.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);
+.site{position:sticky;top:0;z-index:20;background:rgba(244,239,230,.92);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--hairline-soft)}
 .nav{display:flex;align-items:center;gap:16px;height:60px}
-.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.02em}
-.logo{width:24px;height:24px;border-radius:7px;background:var(--primary);position:relative;flex:none}
-.logo::after{content:"";position:absolute;inset:6px;border:1.5px solid #fff;border-radius:2px;
-  -webkit-clip-path:polygon(0 0,35% 0,35% 35%,0 35%,0 100%,100% 100%,100% 65%,65% 65%,65% 0);
-  clip-path:polygon(0 0,35% 0,35% 35%,0 35%,0 100%,100% 100%,100% 65%,65% 65%,65% 0)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:16px;letter-spacing:.3em}
+.logo{width:28px;height:28px;flex:none}
 .grow{flex:1}
 .back{font-size:14px;font-weight:500;color:var(--body);text-decoration:none}
 main{padding:56px 0 80px}
@@ -60,7 +58,7 @@ code{background:var(--soft);border:1px solid var(--hairline-soft);border-radius:
 
 <header class="site">
   <div class="wrap nav">
-    <a class="brand" href="index.html"><span class="logo" aria-hidden="true"></span>Snappt</a>
+    <a class="brand" href="index.html"><img class="logo" src="assets/logo/mark.svg" alt="">SNAPPT</a>
     <span class="grow"></span>
     <a class="back" href="index.html">← 홈으로</a>
   </div>
@@ -70,98 +68,125 @@ code{background:var(--soft);border:1px solid var(--hairline-soft);border-radius:
   <div class="wrap">
     <h1>Snappt 개인정보 처리방침</h1>
     <p class="doc-meta">
-      시행일: 2026년 7월 26일<br>
-      운영자: 이선우<br>
+      시행일: 2026년 12월 1일<br>
+      운영자·개인정보 보호책임자: 이선우<br>
       문의: <a href="mailto:seonwooyi@gmail.com">seonwooyi@gmail.com</a>
     </p>
 
     <div class="notice">
-      Snappt는 계정을 만들지 않으며, 촬영한 슬라이드와 세션 정보를 서버로 전송하지 않습니다.
-      모든 데이터는 기기 안에서 암호화되어 보관되고, 앱을 삭제하면 함께 사라집니다.
-      앱 동작이 바뀌면 이 문서를 먼저 갱신합니다.
+      Snappt에는 계정도 서버도 없습니다. 촬영한 슬라이드와 그 안의 글자는 이 기기 안에서만 처리되고,
+      앱 전용 영역에 암호화되어 보관됩니다. 개발자는 이용자가 무엇을 찍었는지 알 수 없습니다.
+      앱 동작이 바뀌면 이 문서를 먼저 고칩니다.
     </div>
 
     <!-- ===== English summary ===== -->
     <section class="en" id="english-summary" lang="en">
       <h2>Summary in English</h2>
-      <p><strong>Snappt collects no personal data.</strong> There is no account, no server, and no network transmission of user data. The app contains no analytics, advertising, or crash-reporting SDKs.</p>
+      <p><strong>Snappt collects no personal data.</strong> There is no account and no Snappt server. The app sends none of your slides, recognized text or usage to anyone, and contains no analytics, advertising or crash-reporting SDKs.</p>
       <ul>
-        <li>Captured slides and session data are stored only on your device, encrypted with AES-256-GCM, in the app's private container — never in your camera roll. The encryption key is kept in the iOS Keychain.</li>
-        <li>Camera access is the only permission requested, and only when you enter the capture screen. No microphone, location, contacts, photo library, or notification permissions.</li>
-        <li>PDF and editable-PowerPoint generation, including Korean/English text recognition (Apple Vision), runs entirely on device. Exported files leave the app only through the OS share sheet you open yourself; temporary files are deleted right after sharing.</li>
-        <li>Delete everything at any time via <em>Delete captured data on this device</em> on the Home screen, or by deleting the app. With no server, there is no account-deletion process to run.</li>
-        <li>If the encryption key is lost or the app is deleted, existing captures cannot be recovered. Shutter-sound behavior follows device and regional policy.</li>
+        <li>Captured slides (including extra frames of the same slide), sessions, your text fixes and personal word list stay on your device, encrypted with AES-256-GCM in the app's private storage, never in your photo gallery. The key is kept in Android Keystore / iOS Keychain.</li>
+        <li>Text recognition (Google ML Kit on Android, Apple Vision on iOS) and the optional AI features (Gemini Nano, on supported Android phones) run entirely on the device.</li>
+        <li>Purchases are handled by Google Play or the App Store. Snappt only checks on the device which plan you own; it never sees your payment details.</li>
+        <li>Camera is the only permission requested, and only when you open the capture screen.</li>
+        <li>Exported files and backup files leave the app only through the share sheet you open. <strong>Backup files are not encrypted</strong>; keep them somewhere you trust.</li>
+        <li>If you email us (including an AI result report), we use your address and message only to answer you.</li>
+        <li>Delete everything with <em>Delete captured data on this device</em> on the Home screen, or by deleting the app.</li>
       </ul>
       <p class="fine">This summary is provided for convenience. The Korean text below is the authoritative version.</p>
     </section>
 
     <!-- ===== Korean full text ===== -->
     <h2>요약</h2>
-    <p>Snappt는 개인정보를 수집하지 않습니다.</p>
     <ul>
-      <li>계정과 로그인이 없습니다.</li>
-      <li>이름, 이메일, 전화번호, 위치, 광고 ID를 수집하지 않습니다.</li>
-      <li>촬영한 사진은 서버로 전송되지 않고, 이 기기의 앱 전용 영역에 암호화되어 저장됩니다.</li>
-      <li>분석 도구, 광고 SDK, 크래시 리포터를 포함하지 않습니다.</li>
+      <li>계정과 로그인이 없습니다. 이름, 이메일, 전화번호, 위치, 광고 ID를 수집하지 않습니다.</li>
+      <li>촬영한 사진과 인식한 글자는 서버로 전송되지 않고, 이 기기의 앱 전용 영역에 암호화되어 저장됩니다.</li>
+      <li>글자 인식과 AI 기능은 모두 기기 안에서 실행됩니다.</li>
+      <li>분석 도구, 광고 SDK, 크래시 리포터를 넣지 않았습니다.</li>
     </ul>
 
-    <h2>수집하는 정보</h2>
-    <p>없습니다. Snappt는 서버를 운영하지 않으며 네트워크로 사용자 데이터를 전송하지 않습니다.</p>
+    <h2>수집하는 개인정보</h2>
+    <p>앱을 쓰는 동안 개발자에게 전달되는 개인정보는 없습니다. Snappt는 서버를 운영하지 않습니다.</p>
+    <p>다만 이용자가 직접 이메일로 문의하거나 AI 결과를 신고하면, 보낸 이메일 주소와 내용을 받게 됩니다.
+      이 정보는 문의에 답하는 데만 쓰고, 답변을 마치면 지체 없이 삭제합니다.
+      분쟁에 대비해 보관이 필요한 경우에도 최대 1년을 넘기지 않습니다.
+      AI 결과 신고 메일에는 슬라이드 내용이 자동으로 첨부되지 않습니다.</p>
 
-    <h2>기기 안에서 처리되는 정보</h2>
-    <p>다음 정보는 모두 사용자의 기기 안에서만 생성·보관됩니다.</p>
+    <h2>기기 안에서만 처리되는 정보</h2>
+    <p>다음 정보는 이 기기 안에서만 만들어지고 보관됩니다. 개발자를 포함해 누구에게도 전송되지 않습니다.</p>
     <div class="tablewrap">
       <table>
         <thead>
-          <tr><th>데이터</th><th>위치</th><th>보호 방식</th></tr>
+          <tr><th>정보</th><th>보관 위치</th><th>보호 방식</th></tr>
         </thead>
         <tbody>
-          <tr><td>촬영한 슬라이드 원본·미리보기</td><td>앱 전용 저장 영역</td><td>AES-256-GCM 암호화</td></tr>
-          <tr><td>촬영 세션 목록(순서, 시각, 정책 스냅샷, 선명도 점수)</td><td>앱 전용 저장 영역</td><td>AES-256-GCM 암호화</td></tr>
-          <tr><td>암호화 키</td><td>iOS Keychain / Android Keystore</td><td>운영체제 보안 저장소</td></tr>
+          <tr><td>촬영한 슬라이드 원본·미리보기, 같은 슬라이드의 추가 사진</td><td>앱 전용 저장 영역</td><td>AES-256-GCM 암호화</td></tr>
+          <tr><td>세션 정보(이름, 순서, 촬영 시각, 선명도, 보정 영역, 촬영 가이드 위치)</td><td>앱 전용 저장 영역</td><td>AES-256-GCM 암호화</td></tr>
+          <tr><td>글자 확인에서 고친 단어와 내 단어장</td><td>앱 전용 저장 영역</td><td>AES-256-GCM 암호화</td></tr>
+          <tr><td>이용권 상태(무료·Premium)</td><td>앱 전용 저장 영역</td><td>AES-256-GCM 암호화</td></tr>
+          <tr><td>암호화 키</td><td>Android Keystore / iOS Keychain</td><td>운영체제 보안 저장소</td></tr>
         </tbody>
       </table>
     </div>
     <ul>
-      <li>촬영물은 기기 사진 앱(카메라 롤)에 저장되지 않습니다.</li>
-      <li>위치 정보를 요청하지 않으며 사진에 GPS 정보를 추가하지 않습니다.</li>
+      <li>촬영물은 휴대폰 갤러리(사진 앱)에 저장되지 않습니다.</li>
+      <li>위치 정보를 요청하지 않으며 사진에 GPS 정보를 남기지 않습니다.</li>
+    </ul>
+
+    <h2>글자 인식과 AI 기능</h2>
+    <ul>
+      <li>편집형 PPT와 글자 확인에 쓰는 글자 인식은 기기 안에서 실행됩니다(Android: Google ML Kit, iOS: Apple Vision). 이미지와 인식 결과를 외부로 보내지 않습니다.</li>
+      <li>AI 교정과 AI 정리 PPT는 이를 지원하는 Android 기기에서만 동작하며, 휴대폰에 내장된 Gemini Nano로 기기 안에서 실행됩니다. 슬라이드 내용은 기기 밖으로 나가지 않습니다.</li>
+      <li>Gemini Nano 모델은 휴대폰 시스템(Android AICore)이 Google에서 내려받아 관리합니다. 이 과정은 Google의 정책을 따르며, Snappt는 그 과정에 이용자 데이터를 넣지 않습니다.</li>
+      <li>AI가 만든 결과는 원본과 다를 수 있으니 중요한 내용은 원본 슬라이드로 확인해 주세요.</li>
+    </ul>
+
+    <h2>결제</h2>
+    <ul>
+      <li>Premium 결제는 Google Play(또는 App Store)가 처리합니다. 카드 번호 같은 결제 정보는 Snappt가 받지 않습니다.</li>
+      <li>Snappt는 어떤 이용권을 가지고 있는지만 기기 안에서 스토어에 확인합니다. 구매 내역을 별도 서버로 보내지 않습니다.</li>
+      <li>결제와 관련한 정보 처리는 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>과 <a href="https://www.apple.com/legal/privacy/">Apple 개인정보 처리방침</a>을 따릅니다. 환불은 각 스토어의 절차로 진행됩니다.</li>
     </ul>
 
     <h2>권한</h2>
     <div class="tablewrap">
       <table>
         <thead>
-          <tr><th>권한</th><th>목적</th><th>시점</th></tr>
+          <tr><th>권한</th><th>목적</th><th>요청 시점</th></tr>
         </thead>
         <tbody>
-          <tr><td>카메라</td><td>촬영이 허용된 슬라이드 스캔</td><td>카메라 화면에 진입해 사용자가 허용을 누를 때</td></tr>
+          <tr><td>카메라</td><td>슬라이드 촬영</td><td>촬영 화면에 처음 들어가 이용자가 허용할 때</td></tr>
         </tbody>
       </table>
     </div>
-    <p>마이크, 위치, 연락처, 사진 보관함, 알림 권한은 요청하지 않습니다.</p>
+    <p>마이크, 위치, 연락처, 사진 보관함, 알림 권한은 요청하지 않습니다.
+      Android의 인터넷 권한은 Google Play 결제 확인처럼 운영체제와 스토어 기능에 쓰이며, Snappt가 이용자 데이터를 보내는 데 쓰지 않습니다.</p>
 
-    <h2>내보내기(PDF·편집형 PPT)</h2>
+    <h2>내보내기와 백업 파일</h2>
     <ul>
-      <li>PDF와 편집형 PPT 파일 생성은 기기 안에서만 이루어집니다.</li>
-      <li>편집형 PPT의 텍스트 인식은 기기 내(iOS Vision)에서 처리되며 이미지나 인식 결과를 외부로 전송하지 않습니다.</li>
-      <li>만들어진 파일은 사용자가 직접 여는 운영체제 공유 시트를 통해서만 외부로 전달됩니다.</li>
-      <li>공유가 끝나면 앱 캐시의 임시 파일을 즉시 삭제합니다.</li>
-      <li>공유 대상 앱으로 전달된 이후의 파일 관리는 해당 앱과 사용자의 책임입니다.</li>
+      <li>PDF와 편집형 PPT는 기기 안에서 만들어집니다.</li>
+      <li>만든 파일은 이용자가 직접 여는 공유 창을 통해서만 밖으로 나갑니다. 공유가 끝나면 임시 파일을 바로 지웁니다.</li>
+      <li>백업 파일은 이용자가 직접 만들 때만 생기며, 이용자가 고른 곳(예: Google Drive, PC)으로 공유 창을 통해 저장됩니다.</li>
+      <li><strong>백업 파일은 암호화되지 않습니다.</strong> 앱 안의 암호화 키는 기기 밖으로 나갈 수 없기 때문입니다. 믿을 수 있는 곳에 보관해 주세요. 새 기기에서 복원하면 그 기기의 키로 다시 암호화됩니다.</li>
+      <li>공유하거나 백업한 파일이 다른 앱이나 저장소로 넘어간 뒤의 관리는 해당 서비스와 이용자의 책임입니다.</li>
     </ul>
 
-    <h2>삭제</h2>
+    <h2>보관 기간과 삭제</h2>
     <ul>
-      <li>홈 화면의 <code>이 기기의 촬영 데이터 삭제</code>로 모든 촬영물, 세션과 암호화 키를 즉시 삭제할 수 있습니다.</li>
-      <li>앱을 삭제하면 앱 전용 저장 영역과 키가 함께 제거됩니다.</li>
-      <li>서버가 없으므로 별도의 계정 삭제 절차가 필요하지 않습니다.</li>
+      <li>기기 안의 정보는 이용자가 지우거나 앱을 삭제할 때까지 보관됩니다.</li>
+      <li>홈 화면의 <code>이 기기의 촬영 데이터 삭제</code>로 모든 촬영물, 세션, 암호화 키를 바로 지울 수 있습니다.</li>
+      <li>앱을 삭제하면 앱 전용 저장 영역과 키가 함께 지워집니다.</li>
+      <li>서버가 없으므로 별도의 계정 삭제 절차가 없습니다.</li>
     </ul>
 
     <h2>한계 고지</h2>
     <ul>
-      <li>암호화 키를 잃거나 앱을 삭제하면 기존 촬영물은 복구할 수 없습니다.</li>
-      <li>운영체제 백업(iCloud/Google 백업)의 포함 여부는 기기 설정을 따르며, Android 자동 백업은 앱에서 비활성화되어 있습니다.</li>
-      <li>촬영음은 기기 제조사와 판매 지역 정책을 따르며 앱이 완전 무음을 보장하지 않습니다.</li>
+      <li>암호화 키를 잃거나 앱을 삭제하면, 백업 파일이 없는 촬영물은 복구할 수 없습니다.</li>
+      <li>Android 자동 백업은 앱에서 꺼져 있습니다. 기기를 바꿀 때는 앱의 백업 파일을 이용해 주세요.</li>
+      <li>촬영음은 기기 제조사와 판매 지역의 정책을 따르며, 앱이 완전 무음을 보장하지 않습니다.</li>
     </ul>
+
+    <h2>만 14세 미만 아동</h2>
+    <p>Snappt는 누구의 개인정보도 수집하지 않으며, 만 14세 미만 아동의 개인정보도 수집하지 않습니다.</p>
 
     <h2>이용 조건과 책임</h2>
     <p>
@@ -169,24 +194,28 @@ code{background:var(--soft);border:1px solid var(--hairline-soft);border-radius:
       대신 확인하거나 보증하지 않습니다. 다음은 이용자의 책임입니다.
     </p>
     <ul>
-      <li>행사 주최자, 발표자, 시설 운영자가 정한 촬영 정책을 이용자가 직접 확인하고 따를 것.</li>
+      <li>행사 주최자, 발표자, 시설 운영자가 정한 촬영 정책을 직접 확인하고 따를 것.</li>
       <li>촬영이 금지된 장소·세션에서는 이 앱을 사용하지 말 것.</li>
       <li>촬영한 자료를 저작권자·발표자의 동의 없이 공유, 배포, 게시하지 말 것.</li>
       <li>영업비밀, 미공개 자료, 개인정보가 담긴 화면을 무단으로 촬영하지 말 것.</li>
     </ul>
     <p>
-      이용자가 위 사항을 지키지 않아 발생한 분쟁, 손해, 법적 책임에 대해 개발자는
-      책임을 지지 않습니다. 앱은 촬영물을 서버로 전송하지 않으므로 개발자는 이용자가
-      무엇을 촬영했는지 알 수 없고, 이를 확인하거나 차단할 수단도 없습니다.
+      이용자가 위 사항을 지키지 않아 생긴 분쟁, 손해, 법적 책임에 대해 개발자는
+      책임을 지지 않습니다. 앱은 촬영물을 서버로 보내지 않으므로 개발자는 이용자가
+      무엇을 찍었는지 알 수 없고, 이를 확인하거나 막을 수단도 없습니다.
     </p>
     <p>
       행사 주최자로서 특정 행사에서의 사용 제한을 원하시면
       <a href="mailto:seonwooyi@gmail.com">seonwooyi@gmail.com</a>으로 연락 주세요.
     </p>
 
-    <h2>문의와 변경</h2>
-    <p>처리방침이 바뀌면 이 페이지에 게시하고 앱 업데이트 노트에 기록합니다.</p>
-    <p>문의: <a href="mailto:seonwooyi@gmail.com">seonwooyi@gmail.com</a></p>
+    <h2>개인정보 보호책임자와 문의</h2>
+    <p>개인정보 보호책임자: 이선우 · <a href="mailto:seonwooyi@gmail.com">seonwooyi@gmail.com</a></p>
+    <p>개인정보 침해에 대한 신고나 상담은 개인정보침해신고센터(privacy.kisa.or.kr, 국번 없이 118)에도 할 수 있습니다.</p>
+
+    <h2>변경</h2>
+    <p>처리방침이 바뀌면 이 페이지에 먼저 게시하고 앱 업데이트 노트에 기록합니다.</p>
+    <p>이전 버전: 2026년 7월 26일 시행본(iOS 초기 버전 기준).</p>
   </div>
 </main>
 
