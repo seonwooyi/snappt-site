@@ -12,7 +12,7 @@
 
 ## Pricing (KRW; billed by Google Play or the App Store)
 - Free: 20 shots per session, straightening, PDF export, editable PowerPoint for the first 3 slides of each export, backup and restore, no time limit. Files exported on the free plan end with one "Made with Snappt" page with a QR code to snap-pt.com; Premium exports don't have it.
-- Premium monthly ₩4,900; yearly ₩29,000 (about ₩2,420/month, recommended, 7-day free trial on both stores); lifetime ₩58,800 one-time (the price of a year of monthly). Same features on every plan; all plans get future updates.
+- Premium monthly ₩4,900; yearly ₩29,000 (about ₩2,420/month, recommended, 14-day free trial on both stores); lifetime ₩39,000 one-time (priced low because there is no server to run). Same features on every plan; all plans get future updates.
 - Premium is bought separately in each store; a purchase on one store does not carry over to the other.
 - Refunds: App Store purchases are refunded by Apple at reportaproblem.apple.com (the developer cannot refund them). Google Play purchases: full refund within 30 days, no questions asked (in Google Play in the first 48 hours, then by email).
 - Cancel subscriptions in the store's subscription settings (iPhone: Settings > Apple Account > Subscriptions; Android: Google Play > Payments & subscriptions).
