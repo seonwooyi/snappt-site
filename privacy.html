@@ -68,7 +68,7 @@ code{background:var(--soft);border:1px solid var(--hairline-soft);border-radius:
   <div class="wrap">
     <h1>Snappt 개인정보 처리방침</h1>
     <p class="doc-meta">
-      시행일: 2026년 12월 1일<br>
+      시행일: 2026년 12월 12일 (최초 시행 2026년 12월 1일)<br>
       운영자·개인정보 보호책임자: 이선우<br>
       문의: <a href="mailto:seonwooyi@gmail.com">seonwooyi@gmail.com</a>
     </p>
@@ -77,22 +77,59 @@ code{background:var(--soft);border:1px solid var(--hairline-soft);border-radius:
       Snappt에는 계정도 서버도 없습니다. 촬영한 슬라이드와 그 안의 글자는 이 기기 안에서만 처리되고,
       앱 전용 영역에 암호화되어 보관됩니다. 개발자는 이용자가 무엇을 찍었는지 알 수 없습니다.
       앱 동작이 바뀌면 이 문서를 먼저 고칩니다.
+      이 방침은 Android 앱(Google Play)과 iPhone 앱(App Store)에 모두 적용됩니다.
     </div>
+    <p class="doc-meta">Summary: <a href="#english-summary">English</a> · <a href="#japanese-summary" lang="ja">日本語</a> · <a href="#chinese-summary" lang="zh-Hans">中文</a></p>
 
     <!-- ===== English summary ===== -->
     <section class="en" id="english-summary" lang="en">
       <h2>Summary in English</h2>
-      <p><strong>Snappt collects no personal data.</strong> There is no account and no Snappt server. The app sends none of your slides, recognized text or usage to anyone, and contains no analytics, advertising or crash-reporting SDKs.</p>
+      <p><strong>Snappt collects no personal data.</strong> This policy covers the Android app (Google Play) and the iPhone app (App Store). There is no account and no Snappt server. The app sends none of your slides, recognized text or usage to anyone, and contains no analytics, advertising, tracking or crash-reporting SDKs.</p>
       <ul>
         <li>Captured slides (including extra frames of the same slide), sessions, your text fixes and personal word list stay on your device, encrypted with AES-256-GCM in the app's private storage, never in your photo gallery. The key is kept in Android Keystore / iOS Keychain.</li>
-        <li>Text recognition (Google ML Kit on Android, Apple Vision on iOS) and the optional AI features (Gemini Nano, on supported Android phones) run entirely on the device.</li>
-        <li>Purchases are handled by Google Play or the App Store. Snappt only checks on the device which plan you own; it never sees your payment details.</li>
-        <li>Camera is the only permission requested, and only when you open the capture screen.</li>
-        <li>Exported files and backup files leave the app only through the share sheet you open. <strong>Backup files are not encrypted</strong>; keep them somewhere you trust.</li>
+        <li>Text recognition (Google ML Kit on Android, Apple's Vision framework on iPhone) and the optional AI features run entirely on the device: Apple Intelligence's on-device model on iPhone (iPhone 15 Pro or later, iOS 26 or later, Apple Intelligence turned on) and Gemini Nano on supported Android phones.</li>
+        <li>Purchases are handled by Google Play or by the App Store (Apple's StoreKit). Snappt only checks on the device which plan you own; it never sees your payment details.</li>
+        <li>Refunds: App Store purchases are refunded by Apple at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>; we cannot refund them ourselves. Google Play purchases can be refunded through Google Play or by emailing us.</li>
+        <li>Camera is the only permission requested, and only when you open the capture screen. The release Android app does not declare the internet permission.</li>
+        <li>Exported files and backup files leave the app only through the share sheet you open. <strong>Backup files are not encrypted</strong>; keep them somewhere you trust. The closing page added to files exported on the free plan has a QR code that holds only the address snap-pt.com.</li>
         <li>If you email us (including an AI result report), we use your address and message only to answer you.</li>
         <li>Delete everything with <em>Delete captured data on this device</em> on the Home screen, or by deleting the app.</li>
       </ul>
       <p class="fine">This summary is provided for convenience. The Korean text below is the authoritative version.</p>
+    </section>
+
+    <!-- ===== Japanese summary ===== -->
+    <section class="en" id="japanese-summary" lang="ja">
+      <h2>日本語による概要</h2>
+      <p><strong>Snapptは個人情報を収集しません。</strong>本ポリシーはAndroidアプリ（Google Play）とiPhoneアプリ（App Store）の両方に適用されます。アカウントもSnapptのサーバーもありません。アプリは撮影したスライド、読み取った文字、利用状況を誰にも送信せず、分析・広告・トラッキング・クラッシュレポートのSDKも含みません。</p>
+      <ul>
+        <li>撮影したスライド（同じスライドの追加カットを含む）、セッション、文字の修正内容、個人用の単語リストは端末内のアプリ専用ストレージにAES-256-GCMで暗号化して保存され、写真アプリには保存されません。暗号鍵はAndroid Keystore / iOSキーチェーンに保管されます。</li>
+        <li>文字認識（AndroidはGoogle ML Kit、iPhoneはAppleのVisionフレームワーク）と任意のAI機能は、すべて端末内で実行されます。iPhoneではApple Intelligenceのオンデバイスモデル（iPhone 15 Pro以降、iOS 26以上、Apple Intelligenceがオン）、対応するAndroid端末ではGemini Nanoを使います。</li>
+        <li>購入はGoogle PlayまたはApp Store（AppleのStoreKit）が処理します。Snapptは端末内でどのプランをお持ちかを確認するだけで、支払い情報を受け取ることはありません。</li>
+        <li>返金：App Storeでの購入はAppleが返金を行います（<a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>）。開発者が直接返金することはできません。Google Playでの購入はGoogle Playまたはメールで返金を依頼できます。</li>
+        <li>要求する権限はカメラのみで、撮影画面を開いたときにだけ求めます。Androidのリリース版はインターネット権限を宣言していません。</li>
+        <li>書き出したファイルやバックアップファイルは、ご自身で開いた共有シートを通じてのみアプリの外に出ます。<strong>バックアップファイルは暗号化されません。</strong>信頼できる場所に保管してください。無料プランで書き出したファイルの最後のページにあるQRコードには、snap-pt.comのアドレスしか含まれていません。</li>
+        <li>メール（AI結果の報告を含む）をお送りいただいた場合、アドレスと内容は返信のためにのみ使います。</li>
+        <li>ホーム画面の「この端末の撮影データを削除」、またはアプリの削除で、すべてのデータを消去できます。</li>
+      </ul>
+      <p class="fine">この概要は参考のためのものです。正式な内容は下記の韓国語版をご確認ください。</p>
+    </section>
+
+    <!-- ===== Chinese (Simplified) summary ===== -->
+    <section class="en" id="chinese-summary" lang="zh-Hans">
+      <h2>中文概要</h2>
+      <p><strong>Snappt 不收集任何个人信息。</strong>本政策同时适用于 Android 应用（Google Play）和 iPhone 应用（App Store）。没有账号，也没有 Snappt 服务器。应用不会把你的幻灯片、识别出的文字或使用情况发送给任何人，也不包含任何分析、广告、追踪或崩溃报告 SDK。</p>
+      <ul>
+        <li>拍摄的幻灯片（包括同一张幻灯片的额外照片）、会话、你修改的文字和个人词库都保存在设备上，以 AES-256-GCM 加密存放在应用专用存储中，不会存入相册。密钥保存在 Android Keystore / iOS 钥匙串中。</li>
+        <li>文字识别（Android 使用 Google ML Kit，iPhone 使用 Apple 的 Vision 框架）和可选的 AI 功能完全在设备上运行：iPhone 使用 Apple Intelligence 的设备端模型（iPhone 15 Pro 或更新机型、iOS 26 或更高版本，并已开启 Apple Intelligence），支持的 Android 手机使用 Gemini Nano。</li>
+        <li>购买由 Google Play 或 App Store（Apple 的 StoreKit）处理。Snappt 只在设备上确认你拥有哪种方案，不会接触你的付款信息。</li>
+        <li>退款：App Store 购买由 Apple 处理退款（<a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>），开发者无法直接退款。Google Play 购买可通过 Google Play 或发邮件给我们申请退款。</li>
+        <li>应用只请求相机权限，并且只在你打开拍摄界面时请求。Android 正式版没有声明联网权限。</li>
+        <li>导出文件和备份文件只会通过你主动打开的分享面板离开应用。<strong>备份文件不加密</strong>，请存放在可信的地方。免费方案导出文件末尾页面上的二维码只包含 snap-pt.com 网址。</li>
+        <li>如果你给我们发邮件（包括 AI 结果反馈），我们只会用你的地址和内容来回复你。</li>
+        <li>在首页使用“删除此设备上的拍摄数据”，或删除应用，即可清除全部数据。</li>
+      </ul>
+      <p class="fine">本概要仅供参考，以下方韩文版本为准。</p>
     </section>
 
     <!-- ===== Korean full text ===== -->
@@ -101,7 +138,7 @@ code{background:var(--soft);border:1px solid var(--hairline-soft);border-radius:
       <li>계정과 로그인이 없습니다. 이름, 이메일, 전화번호, 위치, 광고 ID를 수집하지 않습니다.</li>
       <li>촬영한 사진과 인식한 글자는 서버로 전송되지 않고, 이 기기의 앱 전용 영역에 암호화되어 저장됩니다.</li>
       <li>글자 인식과 AI 기능은 모두 기기 안에서 실행됩니다.</li>
-      <li>분석 도구, 광고 SDK, 크래시 리포터를 넣지 않았습니다.</li>
+      <li>분석 도구, 광고·추적 SDK, 크래시 리포터를 넣지 않았습니다.</li>
     </ul>
 
     <h2>수집하는 개인정보</h2>
@@ -135,16 +172,23 @@ code{background:var(--soft);border:1px solid var(--hairline-soft);border-radius:
     <h2>글자 인식과 AI 기능</h2>
     <ul>
       <li>편집형 PPT와 글자 확인에 쓰는 글자 인식은 기기 안에서 실행됩니다(Android: Google ML Kit, iOS: Apple Vision). 이미지와 인식 결과를 외부로 보내지 않습니다.</li>
-      <li>AI 교정과 AI 정리 PPT는 이를 지원하는 Android 기기에서만 동작하며, 휴대폰에 내장된 Gemini Nano로 기기 안에서 실행됩니다. 슬라이드 내용은 기기 밖으로 나가지 않습니다.</li>
+      <li>AI 교정과 AI 정리 PPT는 이를 지원하는 기기에서만 동작하며, 모두 기기 안에서 실행됩니다. 슬라이드 내용은 기기 밖으로 나가지 않습니다.
+        <ul>
+          <li>iPhone: iOS에 내장된 Apple Intelligence의 온디바이스 모델을 씁니다(iPhone 15 Pro 이후 모델, iOS 26 이상, Apple Intelligence가 켜져 있을 때).</li>
+          <li>Android: 휴대폰에 내장된 Gemini Nano를 씁니다(지원하는 최신 Galaxy·Pixel 기기).</li>
+        </ul>
+      </li>
       <li>Gemini Nano 모델은 휴대폰 시스템(Android AICore)이 Google에서 내려받아 관리합니다. 이 과정은 Google의 정책을 따르며, Snappt는 그 과정에 이용자 데이터를 넣지 않습니다.</li>
+      <li>Apple Intelligence 모델은 iOS가 설치하고 관리합니다. 이 과정은 Apple의 정책을 따르며, Snappt는 그 과정에 이용자 데이터를 넣지 않습니다.</li>
       <li>AI가 만든 결과는 원본과 다를 수 있으니 중요한 내용은 원본 슬라이드로 확인해 주세요.</li>
     </ul>
 
     <h2>결제</h2>
     <ul>
-      <li>Premium 결제는 Google Play(또는 App Store)가 처리합니다. 카드 번호 같은 결제 정보는 Snappt가 받지 않습니다.</li>
+      <li>Premium 결제는 Android에서는 Google Play, iPhone에서는 App Store(Apple의 StoreKit)가 처리합니다. 카드 번호 같은 결제 정보는 Snappt가 받지 않습니다.</li>
       <li>Snappt는 어떤 이용권을 가지고 있는지만 기기 안에서 스토어에 확인합니다. 구매 내역을 별도 서버로 보내지 않습니다.</li>
-      <li>결제와 관련한 정보 처리는 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>과 <a href="https://www.apple.com/legal/privacy/">Apple 개인정보 처리방침</a>을 따릅니다. 환불은 각 스토어의 절차로 진행됩니다.</li>
+      <li>결제와 관련한 정보 처리는 <a href="https://policies.google.com/privacy">Google 개인정보처리방침</a>과 <a href="https://www.apple.com/legal/privacy/">Apple 개인정보 처리방침</a>을 따릅니다.</li>
+      <li>환불: App Store에서 구매한 경우 환불은 Apple이 처리하며, <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>에서 요청할 수 있습니다(개발자는 App Store 구매를 직접 환불할 수 없습니다). Google Play에서 구매한 경우 Google Play의 절차나 이메일로 요청할 수 있습니다.</li>
     </ul>
 
     <h2>권한</h2>
@@ -158,14 +202,16 @@ code{background:var(--soft);border:1px solid var(--hairline-soft);border-radius:
         </tbody>
       </table>
     </div>
-    <p>마이크, 위치, 연락처, 사진 보관함, 알림 권한은 요청하지 않습니다.
-      Android의 인터넷 권한은 Google Play 결제 확인처럼 운영체제와 스토어 기능에 쓰이며, Snappt가 이용자 데이터를 보내는 데 쓰지 않습니다.</p>
+    <p>Android와 iPhone 모두 마이크, 위치, 연락처, 사진 보관함, 알림 권한은 요청하지 않습니다.
+      출시용 Android 앱은 인터넷 권한(INTERNET)을 선언하지 않으며, Google Play 결제는 기기 안의 Play 스토어 앱을 통해 처리됩니다.
+      iPhone 앱도 이용자 데이터를 외부로 보내지 않으며, App Store 결제와 구매 확인은 Apple의 StoreKit이 처리합니다.</p>
 
     <h2>내보내기와 백업 파일</h2>
     <ul>
       <li>PDF와 편집형 PPT는 기기 안에서 만들어집니다.</li>
+      <li>무료 플랜으로 내보낸 파일 끝에 붙는 안내 페이지의 QR 코드에는 snap-pt.com 주소만 들어 있으며, 이용자나 기기를 식별하는 정보는 담기지 않습니다.</li>
       <li>만든 파일은 이용자가 직접 여는 공유 창을 통해서만 밖으로 나갑니다. 공유가 끝나면 임시 파일을 바로 지웁니다.</li>
-      <li>백업 파일은 이용자가 직접 만들 때만 생기며, 이용자가 고른 곳(예: Google Drive, PC)으로 공유 창을 통해 저장됩니다.</li>
+      <li>백업 파일은 이용자가 직접 만들 때만 생기며, 이용자가 고른 곳(예: iCloud Drive, Google Drive, 컴퓨터)으로 공유 창을 통해 저장됩니다.</li>
       <li><strong>백업 파일은 암호화되지 않습니다.</strong> 앱 안의 암호화 키는 기기 밖으로 나갈 수 없기 때문입니다. 믿을 수 있는 곳에 보관해 주세요. 새 기기에서 복원하면 그 기기의 키로 다시 암호화됩니다.</li>
       <li>공유하거나 백업한 파일이 다른 앱이나 저장소로 넘어간 뒤의 관리는 해당 서비스와 이용자의 책임입니다.</li>
     </ul>

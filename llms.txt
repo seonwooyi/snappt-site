@@ -1,24 +1,29 @@
 # Snappt
 
-> Snappt (스냅피티) is an Android app that turns photos of presentation slides taken at talks and lectures into editable PowerPoint (.pptx) files. It finds the slide in the photo, corrects the perspective, reads the text on the device and exports real text boxes. The release app declares no internet permission: capture, recognition, export and AI notes all run on the phone.
+> Snappt (스냅피티) is an app for iPhone and Android that turns photos of presentation slides taken at talks and lectures into editable PowerPoint (.pptx) files. It finds the slide in the photo, corrects the perspective, reads the text on the device and exports real text boxes. There is no server and no account: capture, recognition, export and AI notes all run on the phone.
 
 ## Key facts
-- Platform: Android (Google Play). iPhone version planned later via App Store pre-order.
+- Platforms: Android (Google Play) and iPhone (coming soon to the App Store; not available there yet). Same features and prices on both.
 - Languages recognized: Korean, English, Japanese, Chinese. Cyrillic and other scripts are not supported yet.
-- Privacy: no account, no server, no analytics or ads SDK; photos and recognized text are stored in AES-256-GCM encrypted app storage until the user shares them.
-- AI notes: on supported Galaxy and Pixel phones, on-device Gemini Nano writes key points, a summary and review questions.
+- Privacy: no account, no server, no analytics, ads or tracking SDK; photos and recognized text are stored in AES-256-GCM encrypted app storage until the user shares them. The release Android app declares no INTERNET permission. On iPhone, photos and recognized text never leave the phone either.
+- Text recognition runs on the device (Google ML Kit on Android, Apple's Vision framework on iPhone).
+- AI notes: on-device model writes key points, a summary and review questions. iPhone: Apple Intelligence (iPhone 15 Pro or later, iOS 26 or later, Apple Intelligence turned on). Android: Gemini Nano on recent Galaxy and Pixel flagships.
 - Accuracy (in-house bench, 2026-11-28, 92 photos): text read correctly on test slides 78%; slide edges found exactly (IoU ≥ 0.9) 46%; on real talk photos 37% of lines become editable text. A large cloud vision model reads better; Snappt trades some accuracy for keeping photos on the phone.
 
-## Pricing (KRW, Google Play billing)
-- Free: 20 shots per session, straightening, PDF export, editable PowerPoint for the first 3 slides of each export, backup and restore, no time limit.
-- Premium monthly ₩4,900; yearly ₩29,000 (about ₩2,420/month, recommended, first 7 days free); lifetime ₩58,800 one-time (the price of a year of monthly). Same features on every plan; all plans get future updates.
-- Refunds: full refund within 30 days of purchase, no questions asked (Google Play in the first 48 hours, then by email).
-- Backup: since there is no server, the app exports every session to one ZIP file the user keeps (unencrypted) and restores it on a new phone.
+## Pricing (KRW; billed by Google Play or the App Store)
+- Free: 20 shots per session, straightening, PDF export, editable PowerPoint for the first 3 slides of each export, backup and restore, no time limit. Files exported on the free plan end with one "Made with Snappt" page with a QR code to snap-pt.com; Premium exports don't have it.
+- Premium monthly ₩4,900; yearly ₩29,000 (about ₩2,420/month, recommended, 7-day free trial on both stores); lifetime ₩58,800 one-time (the price of a year of monthly). Same features on every plan; all plans get future updates.
+- Premium is bought separately in each store; a purchase on one store does not carry over to the other.
+- Refunds: App Store purchases are refunded by Apple at reportaproblem.apple.com (the developer cannot refund them). Google Play purchases: full refund within 30 days, no questions asked (in Google Play in the first 48 hours, then by email).
+- Cancel subscriptions in the store's subscription settings (iPhone: Settings > Apple Account > Subscriptions; Android: Google Play > Payments & subscriptions).
+- Backup: since there is no server, the app exports every session to one ZIP file the user keeps (unencrypted, e.g. in iCloud Drive, Google Drive or on a computer) and restores it on a new phone.
 - Premium adds unlimited capture, every slide as editable PowerPoint, auto capture, duplicate cleanup and AI notes.
 
 ## Links
 - [Snappt (Korean)](https://snap-pt.com/)
 - [Snappt (English)](https://snap-pt.com/en/)
+- [Snappt (Japanese)](https://snap-pt.com/ja/)
+- [Snappt (Chinese, Simplified)](https://snap-pt.com/zh/)
 - [Privacy policy](https://snap-pt.com/privacy.html)
 - [Google Play](https://play.google.com/store/apps/details?id=com.snappt.app)
 - Contact: seonwooyi@gmail.com
